@@ -13,6 +13,7 @@ RM := rm -rf
 -include src/subdir.mk
 -include ra_gen/subdir.mk
 -include ra/fsp/src/r_ioport/subdir.mk
+-include ra/fsp/src/r_icu/subdir.mk
 -include ra/fsp/src/bsp/mcu/ra4m2/subdir.mk
 -include ra/fsp/src/bsp/mcu/all/subdir.mk
 -include ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/subdir.mk
@@ -80,29 +81,29 @@ endif
 
 # Add inputs and outputs from these tool invocations to the build variables 
 SECONDARY_FLASH += \
-RA4M2_MINI_GPIO_DETECT.srec \
+RA4M2_MINI_GPIO_IQR.srec \
 
 SECONDARY_SIZE += \
-RA4M2_MINI_GPIO_DETECT.siz \
+RA4M2_MINI_GPIO_IQR.siz \
 
 
 # All Target
-all: RA4M2_MINI_GPIO_DETECT.elf secondary-outputs
+all: RA4M2_MINI_GPIO_IQR.elf secondary-outputs
 
 # Tool invocations
-RA4M2_MINI_GPIO_DETECT.elf: $(OBJS) $(USER_OBJS) $(LINKER_SCRIPT)
-	$(file > RA4M2_MINI_GPIO_DETECT.elf.in,-mcpu=cortex-m33 -mthumb -mfloat-abi=hard -mfpu=fpv5-sp-d16 -O2 -fmessage-length=0 -fsigned-char -ffunction-sections -fdata-sections -fno-strict-aliasing -Wunused -Wuninitialized -Wall -Wextra -Wmissing-declarations -Wconversion -Wpointer-arith -Wshadow -Wlogical-op -Waggregate-return -Wfloat-equal -g -T "fsp.ld" -Xlinker --gc-sections -L "C:\\Users\\Administrator\\Downloads\\RA4M2_MINI_GPIO_DETECT/script" -Wl,-Map,"RA4M2_MINI_GPIO_DETECT.map" --specs=nano.specs -o "RA4M2_MINI_GPIO_DETECT.elf" -Wl,--start-group $(OBJS) $(USER_OBJS) $(LIBS) -Wl,--end-group)
-	@echo Building target: $@ && arm-none-eabi-gcc @"RA4M2_MINI_GPIO_DETECT.elf.in"
-RA4M2_MINI_GPIO_DETECT.srec: RA4M2_MINI_GPIO_DETECT.elf
-	arm-none-eabi-objcopy -O srec "RA4M2_MINI_GPIO_DETECT.elf"  "RA4M2_MINI_GPIO_DETECT.srec"
-RA4M2_MINI_GPIO_DETECT.siz: RA4M2_MINI_GPIO_DETECT.elf
-	arm-none-eabi-size --format=berkeley "RA4M2_MINI_GPIO_DETECT.elf"
+RA4M2_MINI_GPIO_IQR.elf: $(OBJS) $(USER_OBJS) $(LINKER_SCRIPT)
+	$(file > RA4M2_MINI_GPIO_IQR.elf.in,-mcpu=cortex-m33 -mthumb -mfloat-abi=hard -mfpu=fpv5-sp-d16 -O2 -fmessage-length=0 -fsigned-char -ffunction-sections -fdata-sections -fno-strict-aliasing -Wunused -Wuninitialized -Wall -Wextra -Wmissing-declarations -Wconversion -Wpointer-arith -Wshadow -Wlogical-op -Waggregate-return -Wfloat-equal -g -T "fsp.ld" -Xlinker --gc-sections -L "C:\\Users\\Administrator\\Downloads\\RA4M2_MINI_GPIO_IQR/script" -Wl,-Map,"RA4M2_MINI_GPIO_IQR.map" --specs=nano.specs -o "RA4M2_MINI_GPIO_IQR.elf" -Wl,--start-group $(OBJS) $(USER_OBJS) $(LIBS) -Wl,--end-group)
+	@echo Building target: $@ && arm-none-eabi-gcc @"RA4M2_MINI_GPIO_IQR.elf.in"
+RA4M2_MINI_GPIO_IQR.srec: RA4M2_MINI_GPIO_IQR.elf
+	arm-none-eabi-objcopy -O srec "RA4M2_MINI_GPIO_IQR.elf"  "RA4M2_MINI_GPIO_IQR.srec"
+RA4M2_MINI_GPIO_IQR.siz: RA4M2_MINI_GPIO_IQR.elf
+	arm-none-eabi-size --format=berkeley "RA4M2_MINI_GPIO_IQR.elf"
 # Other Targets
 clean:
 	-$(file > clean_file.tmp,  $(JMP_DEPS)  $(FSY_DEPS)  $(C_UPPER_DEPS)  $(SECONDARY_SIZE)  $(SRC_UPPER_DEPS)  $(P_UPPER_DEPS)  $(S_DEPS)  $(PP_UPPER_DEPS)  $(P_DEPS)  $(FSY_UPPER_DEPS)  $(C_DEPS)  $(SRC_DEPS)  $(JMP_UPPER_DEPS)  $(PP_DEPS)  $(SX_DEPS)  $(ASM_UPPER_DEPS)  $(SX_UPPER_DEPS)  $(OBJS)  $(SECONDARY_FLASH)  $(ASM_DEPS)  $(SREC)  $(S_UPPER_DEPS)  $(MAP) )
 	-@ xargs -P 2 -s 32000 -t -a clean_file.tmp $(RM)
 	-@$(RM) clean_file.tmp
-	-$(RM)  RA4M2_MINI_GPIO_DETECT.elf
+	-$(RM)  RA4M2_MINI_GPIO_IQR.elf
 	-@echo ' '
 
 secondary-outputs: $(SECONDARY_FLASH) $(SECONDARY_SIZE)

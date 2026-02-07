@@ -56,6 +56,7 @@ SUBDIRS := \
 ra/fsp/src/bsp/cmsis/Device/RENESAS/Source \
 ra/fsp/src/bsp/mcu/all \
 ra/fsp/src/bsp/mcu/ra4m2 \
+ra/fsp/src/r_icu \
 ra/fsp/src/r_ioport \
 ra_gen \
 src \
