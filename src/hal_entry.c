@@ -14,17 +14,17 @@ bsp_ipc_semaphore_handle_t g_core_start_semaphore =
 void hal_entry(void)
 {
     /* TODO: add your own code here */
-    R_IOPORT_PinWrite(&g_ioport_ctrl, BSP_IO_PORT_01_PIN_11, BSP_IO_LEVEL_HIGH);
     while(1)
-       {
-           //熄灭LED
-           R_IOPORT_PinWrite(&g_ioport_ctrl, BSP_IO_PORT_01_PIN_11, BSP_IO_LEVEL_LOW);
-           R_BSP_SoftwareDelay (500, BSP_DELAY_UNITS_MILLISECONDS);
+    {
 
-           //点亮LED
-           R_IOPORT_PinWrite(&g_ioport_ctrl, BSP_IO_PORT_01_PIN_11, BSP_IO_LEVEL_HIGH);
-           R_BSP_SoftwareDelay (500, BSP_DELAY_UNITS_MILLISECONDS);
-       }
+        bsp_io_level_t p_port_value_pin_000;
+        R_IOPORT_PinRead(&g_ioport_ctrl, BSP_IO_PORT_00_PIN_00, &p_port_value_pin_000);
+        if(p_port_value_pin_000)
+            R_IOPORT_PinWrite(&g_ioport_ctrl, BSP_IO_PORT_01_PIN_11, BSP_IO_LEVEL_LOW);
+        else//按下按键LED亮
+            R_IOPORT_PinWrite(&g_ioport_ctrl, BSP_IO_PORT_01_PIN_11, BSP_IO_LEVEL_HIGH);
+
+    }
     /* Wake up 2nd core if this is first core and we are inside a multicore project. */
 #if (0 == _RA_CORE) && (1 == BSP_MULTICORE_PROJECT) && !BSP_TZ_NONSECURE_BUILD
 
@@ -48,7 +48,6 @@ void hal_entry(void)
     /* Signal to 1st core that 2nd core has started */
     R_BSP_IpcSemaphoreGive(&g_core_start_semaphore);
 #endif
-
 
 #if BSP_TZ_SECURE_BUILD
     /* Enter non-secure code */
